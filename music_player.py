@@ -233,7 +233,7 @@ def square_wave(domain: numpy.ndarray, frequency: Fraction | int, sample_rate: i
     return numpy.sign(domain % sample_rate - (sample_rate >> 1))
 
 
-def triangle(domain: numpy.ndarray, frequency: int, sample_rate: int) -> numpy.ndarray:
+def triangle(domain: numpy.ndarray, frequency: Fraction | int, sample_rate: int) -> numpy.ndarray:
     """
     frequency = (3 / 2)Hz, sample_rate = 10:
       0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23  24  25  26  27  28  29
@@ -256,13 +256,13 @@ def triangle(domain: numpy.ndarray, frequency: int, sample_rate: int) -> numpy.n
 
     return (numpy.abs(result % sample_rate * 4 - (sample_rate << 1)) - sample_rate) / sample_rate
 
-def sine_wave(domain: numpy.ndarray, frequency: int, sample_rate: int) -> numpy.ndarray:
+def sine_wave(domain: numpy.ndarray, frequency: Fraction | int, sample_rate: int) -> numpy.ndarray:
     # TODO: TEST
     domain = get_sin_domain(domain, frequency, sample_rate)
     return numpy.sin(domain)
 
 
-def piano_wave(domain: numpy.ndarray, frequency: int, sample_rate: int) -> numpy.ndarray:
+def piano_wave(domain: numpy.ndarray, frequency: Fraction | int, sample_rate: int) -> numpy.ndarray:
     # TODO: CHANGE
     domain = get_sin_domain(domain, frequency, sample_rate)
 
@@ -271,9 +271,9 @@ def piano_wave(domain: numpy.ndarray, frequency: int, sample_rate: int) -> numpy
     return result
 
 
-def dampened_piano_wave(domain: numpy.ndarray, amplitude: float = 1.0) -> numpy.ndarray:
+def dampened_piano_wave(domain: numpy.ndarray, frequency: Fraction | int, sample_rate: int) -> numpy.ndarray:
     # TODO: CHANGE
-    return piano_wave(domain) * _dampen(domain.size) * amplitude
+    return piano_wave(domain, frequency, sample_rate) * _dampen(domain.size)
 
 
 def shaven_note(voice: Callable[[numpy.ndarray], numpy.ndarray], samples_to_shave: int) -> Callable[[numpy.ndarray], numpy.ndarray]:
