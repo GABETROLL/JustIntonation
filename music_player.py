@@ -263,7 +263,7 @@ def sine_wave(domain: numpy.ndarray, frequency: Fraction | int, sample_rate: int
 
 
 def piano_wave(domain: numpy.ndarray, frequency: Fraction | int, sample_rate: int) -> numpy.ndarray:
-    # TODO: CHANGE
+    # TODO: TEST
     domain = get_sin_domain(domain, frequency, sample_rate)
 
     result = numpy.sin(domain) * 0.6 + numpy.sin(2 * domain) * 0.04
@@ -294,10 +294,12 @@ def shaven_note(voice: Callable[[numpy.ndarray], numpy.ndarray], samples_to_shav
     return inner
 
 
-def violin_wave(domain: numpy.ndarray, amplitude: float = 1.0) -> numpy.ndarray:
-    # TODO: CHANGE
+def violin_wave(domain: numpy.ndarray, frequency: Fraction | int, sample_rate: int) -> numpy.ndarray:
+    # TODO: TEST
+    domain = get_sin_domain(domain, frequency, sample_rate)
+
     HARMONICS_DB = [-33, -38, -51, -55, -54, -65, -61, -65, -71, -81, -76, -78, -78, -80, -78, -90, -83, -81, None, -79, -86]
-    harmonics_pressure = [(10 ** ((h + 20) / 20)) * amplitude if h is not None else 0 for h in HARMONICS_DB]
+    harmonics_pressure = [(10 ** ((h + 20) / 20)) if h is not None else 0 for h in HARMONICS_DB]
 
     print(harmonics_pressure, sum(harmonics_pressure))
 
