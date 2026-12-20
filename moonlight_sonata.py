@@ -1,6 +1,6 @@
 """
             C
-  F#  C#  G#  D#
+  F#  C#  G#  D#  A#
 D   A   E   B   F#  C#
   F   C   G   D        E
             A#
@@ -8,6 +8,8 @@ D   A   E   B   F#  C#
 
 (3 / 2) * (6 / 5) = (2 * 3 * 3) / (2 * 5) =  (3 * 3) / (5) = 9 / 5
 (9 / 5) / 2 = 9 / 10
+
+
 """
 from music_player import *
 
@@ -34,6 +36,7 @@ GS_1 = Fraction(CS_1 * 3, 2)
 AS_1 = Fraction(CS_1 * 216, 125)
 B1 = Fraction(CS_1 * 9, 5)
 DS_1 = Fraction(CS_1 * 9, 8)
+AS_FROM_DS_1 = Fraction(CS_1 * 27, 16)
 
 CS_2, CS_3, CS_4, CS_5 = octaves(CS_1, 4)
 A2, A3, A4, A5 = octaves(A1, 4)
@@ -52,8 +55,9 @@ GS_2, GS_3, GS_4, GS_5 = octaves(GS_1, 4)
 AS_2, AS_3, AS_4, AS_5 = octaves(AS_1, 4)
 B2, B3, B4, B5 = octaves(B1, 4)
 DS_2, DS_3, DS_4, DS_5 = octaves(DS_1, 4)
+AS_FROM_DS_2, AS_FROM_DS_3, AS_FROM_DS_4, AS_FROM_DS_5 = octaves(AS_FROM_DS_1, 4)
 
-BEATS_PER_SECOND = 2
+BEATS_PER_SECOND = 3
 SAMPLES_PER_BEAT_ROUNDED = SAMPLE_RATE // BEATS_PER_SECOND
 
 NOTE_AMPLITUDE = 0.25
@@ -217,7 +221,91 @@ melody = Melody(
         notes((G2, OTHER_E_4), duration_in_beats=3) + (OTHER_E_3,),
         [B3],
         [OTHER_CS_4],
+        notes((FS_FROM_B_2, FS_FROM_B_4), duration_in_beats=6) + (FS_FROM_B_3,),
+        [B3],
+        [D_FROM_G_4],
+        [FS_FROM_B_3],
+        [B3],
+        [D_FROM_G_4],
+        notes((FS_FROM_B_1, FS_FROM_B_2, FS_FROM_B_4), duration_in_beats=6) + (FS_FROM_B_3,),
+        [AS_FROM_DS_3],
+        [OTHER_CS_4],
+        [FS_FROM_B_3],
+        [AS_FROM_DS_3],
+        [OTHER_CS_4],
+        notes((B1, B2), duration_in_beats=12) + (B3,),
+        [D_FROM_G_4],
+        [FS_FROM_B_4],
+        [B3],
+        [D_FROM_G_4],
+        [FS_FROM_B_4],
+        [B3],
+        [DS_4],
+        [FS_FROM_B_4],
+        [Note(B4, duration_in_beats=3), B3],
+        [DS_4],
+        [FS_FROM_B_4],
+        notes((B1, B2), duration_in_beats=3) + (Note(C_FROM_A_5, duration_in_beats=9),) + (B3,),
+        [E4],
+        [G4],
+        notes((E2, E3), duration_in_beats=3) + (B3,),
+        [E4],
+        [G4],
+        notes((G2, G3), duration_in_beats=3) + (B3,),
+        [E4],
+        [G4],
+        notes((E2, E3, AS_FROM_DS_4), duration_in_beats=3) + (B3,),
+        [E4],
+        [G4],
+        notes((B1, B2), duration_in_beats=12) + (Note(B4, duration_in_beats=9), B3),
+        [DS_4],
+        [FS_FROM_B_4],
+        [B3],
+        [DS_4],
+        [FS_FROM_B_4],
+        [B3],
+        [DS_4],
+        [FS_FROM_B_4],
+        (Note(B4, duration_in_beats=3), B3),
+        [DS_4],
+        [FS_FROM_B_4],
+        notes((B1, B2), duration_in_beats=3) + (Note(C_FROM_A_5, duration_in_beats=9), B3),
+        [E4],
+        [G4],
+        notes((E2, E3), duration_in_beats=3) + (B3,),
+        [E4],
+        [G4],
+        notes((G2, G3), duration_in_beats=3) + (B3,),
+        [E4],
+        [G4],
+        notes((E2, E3, AS_FROM_DS_4), duration_in_beats=3) + (B3,),
+        [E4],
+        [G4],
+        notes((B1, B2, B4), duration_in_beats=6) + (B3,),
+        [DS_4],
+        [FS_FROM_B_4],
+        [B3],
+        [DS_4],
+        [FS_FROM_B_4],
+        notes((GS_1, GS_2, B4), duration_in_beats=6) + (B3,),
+        [D4],
+        [F4],
+        [B3],
+        [D4],
+        [F4],
+        notes((F1, F2, B4), duration_in_beats=6) + (B3,),
+        [CS_4],
+        [GS_4],
+        [B3],
+        [CS_4],
+        [GS_4],
+        notes((FS_1, FS_2, A4), duration_in_beats=6) + (A3,),
+        [CS_4],
+        [FS_4],
+        [A3],
+        [CS_4],
+        [FS_4],
     ]
 )
 
-wave = render_wave(melody, SAMPLE_RATE, sine_wave, NOTE_AMPLITUDE)
+wave = render_wave(melody, SAMPLE_RATE, dampened_piano_wave, NOTE_AMPLITUDE)

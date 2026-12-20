@@ -5,12 +5,12 @@ B   F#  C#  G#
 from music_player import *
 
 FS_1 = 16 * 3
-DS_1 = int(FS_1 * 5 / 6)
-B1 = int(FS_1 * 4 / 3)
-AS_1 = int(FS_1 * 5 / 4)
-CS_1 = int(FS_1 * 3 / 4)
-F1 = int(FS_1 * 15 / 16)
-GS_1 = int(FS_1 * 9 / 8)
+DS_1 = Fraction(FS_1 * 5, 6)
+B1 = Fraction(FS_1 * 4, 3)
+AS_1 = Fraction(FS_1 * 5, 4)
+CS_1 = Fraction(FS_1 * 3, 4)
+F1 = Fraction(FS_1 * 15, 16)
+GS_1 = Fraction(FS_1 * 9, 8)
 
 FS_2, FS_3, FS_4, FS_5 = octaves(FS_1, 4)
 DS_2, DS_3, DS_4, DS_5 = octaves(DS_1, 4)
@@ -29,7 +29,7 @@ SIXTY_FOURTH_NOTES_PER_SECOND = 10
 SAMPLES_PER_BEAT = SAMPLE_RATE // SIXTY_FOURTH_NOTES_PER_SECOND
 
 
-def intro_brass_bar(chord: Sequence[Hertz | Note]) -> tuple[tuple[Hertz | Note]]:
+def intro_brass_bar(chord: Sequence[Hertz | Fraction]) -> tuple[tuple[Hertz | Fraction]]:
     return (
         notes(chord, voice=CHORD_VOICE, duration_in_beats=2), (),
         notes(chord, voice=CHORD_VOICE, duration_in_beats=2), (),
@@ -149,7 +149,124 @@ intro_square_wave = Melody(
 square_wave_slide = Melody(
     SAMPLES_PER_BEAT * 16 * 2,
     [
-        [Slide(FS_3, FS_5)],
+        [Slide(FS_3, FS_4)],
+    ],
+)
+
+main_base = Melody(
+    SAMPLES_PER_BEAT * 2,
+    [
+        [],
+        [FS_2],
+        [[[], [FS_2]]],
+        [FS_2],
+        [],
+        [[[Note(FS_2, duration_in_beats=3)], []]],
+        [],
+        [FS_2],
+
+        [],
+        [CS_2],
+        [[[], [CS_2]]],
+        [CS_2],
+        [],
+        [[[Note(CS_2, duration_in_beats=3)], []]],
+        [],
+        [CS_2],
+
+        [],
+        [DS_2],
+        [[[], [DS_2]]],
+        [DS_2],
+        [],
+        [[[Note(DS_2, duration_in_beats=3)], []]],
+        [],
+        [DS_2],
+
+        [],
+        [B1],
+        [[[], [B1]]],
+        [B1],
+        [],
+        [[[Note(B1, duration_in_beats=3)], []]],
+        [],
+        [B1],
+    ] * 2,
+)
+
+main_brass = Melody(
+    SAMPLES_PER_BEAT * 2,
+    [
+        [[[Note(AS_4, duration_in_beats=3)], []]],
+        [[[], [Note(AS_4, duration_in_beats=3)]]],
+        [],
+        [[[Note(AS_4, duration_in_beats=3)], []]],
+        [[[], [Note(B4, duration_in_beats=3)]]],
+        [],
+        [FS_4],
+        [AS_4],
+
+        [[[Note(GS_4, duration_in_beats=3)], []]],
+        [[[], [Note(GS_4, duration_in_beats=3)]]],
+        [],
+        [[[Note(GS_4, duration_in_beats=3)], []]],
+        [[[], [Note(AS_4, duration_in_beats=3)]]],
+        [],
+        [CS_4],
+        [GS_4],
+
+        [[[Note(FS_4, duration_in_beats=3)], []]],
+        [[[], [Note(FS_4, duration_in_beats=3)]]],
+        [],
+        [[[Note(FS_4, duration_in_beats=3)], []]],
+        [[[], [Note(FS_4, duration_in_beats=3)]]],
+        [],
+        [CS_4],
+        [GS_4],
+
+        [[[Note(FS_4, duration_in_beats=3)], []]],
+        [[[], [Note(FS_4, duration_in_beats=3)]]],
+        [],
+        [[[Note(FS_4, duration_in_beats=3)], []]],
+        [[[], [Note(F4, duration_in_beats=3)]]],
+        [],
+        [FS_4],
+        [GS_4],
+
+        [[[Note(AS_4, duration_in_beats=3)], []]],
+        [[[], [Note(AS_4, duration_in_beats=3)]]],
+        [],
+        [[[Note(AS_4, duration_in_beats=3)], []]],
+        [[[], [Note(B4, duration_in_beats=3)]]],
+        [],
+        [FS_4],
+        [AS_4],
+
+        [[[Note(GS_4, duration_in_beats=3)], []]],
+        [[[], [Note(GS_4, duration_in_beats=3)]]],
+        [],
+        [[[Note(GS_4, duration_in_beats=3)], []]],
+        [[[], [Note(CS_5, duration_in_beats=3)]]],
+        [],
+        [F4],
+        [GS_4],
+
+        [[[Note(FS_4, duration_in_beats=3)], []]],
+        [[[], [Note(FS_4, duration_in_beats=3)]]],
+        [],
+        [[[Note(FS_4, duration_in_beats=3)], []]],
+        [[[], [Note(GS_4, duration_in_beats=3)]]],
+        [],
+        [DS_4],
+        [F4],
+
+        [[[Note(FS_4, duration_in_beats=3)], []]],
+        [[[], [Note(FS_4, duration_in_beats=3)]]],
+        [],
+        [[[Note(FS_4, duration_in_beats=3)], []]],
+        [[[], [Note(F4, duration_in_beats=3)]]],
+        [],
+        [FS_4],        [GS_4],
     ],
 )
 
@@ -534,6 +651,8 @@ intro_brass_wave = render_wave(intro_brass, SAMPLE_RATE, trumpet, 0.1)
 intro_square_wave_wave = render_wave(intro_square_wave, SAMPLE_RATE, square_wave, SQUARE_WAVE_AMPLITUDE)
 bass_intro_wave = render_wave(bass_intro, SAMPLE_RATE, trumpet, 0.07)
 square_wave_slide_wave = render_wave(square_wave_slide, SAMPLE_RATE, square_wave, SQUARE_WAVE_AMPLITUDE)
+main_base_wave = render_wave(main_base, SAMPLE_RATE, trumpet, 0.07)
+main_brass_wave = render_wave(main_brass, SAMPLE_RATE, trumpet, 0.1)
 
 wave = numpy.concatenate(
     (
@@ -545,5 +664,6 @@ wave = numpy.concatenate(
             (len(intro_square_wave_wave) - len(intro_brass_wave), 0),
         ) + intro_square_wave_wave,
         square_wave_slide_wave,
+        main_base_wave + main_brass_wave,
     ),
 )
